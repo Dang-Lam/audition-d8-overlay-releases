@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Audition D8 Live Share</title>
+  <style>
+    :root {
+      --bg: #070b14;
+      --card: #0f172a;
+      --border: #1e293b;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --gold: #facc15;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at 50% 0%, #111c36 0%, var(--bg) 65%);
+      color: var(--text);
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .wrap { width: 100%; max-width: 760px; display: flex; flex-direction: column; gap: 16px; }
+    .topbar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 12px 16px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 15px; }
+    .badge {
+      padding: 3px 8px; border-radius: 6px; font-size: 11px; font-weight: 700;
+      background: #102a43; color: var(--accent); border: 1px solid #1e4976;
+    }
+    .room-form { display: flex; align-items: center; gap: 8px; }
+    input {
+      background: #0b1120; border: 1px solid #334155; color: var(--text);
+      border-radius: 8px; padding: 7px 12px; font-size: 14px; width: 140px;
+      font-family: ui-monospace, monospace; letter-spacing: 1px; outline: none;
+    }
+    input:focus { border-color: var(--accent); }
+    button {
+      background: #0284c7; color: #fff; border: none; border-radius: 8px;
+      padding: 7px 14px; font-size: 13px; font-weight: 600; cursor: pointer;
+    }
+    button:hover { filter: brightness(1.12); }
+    .stage {
+      background: rgba(15, 23, 42, 0.92); border: 2px solid var(--border); border-radius: 18px;
+      padding: 28px 20px; text-align: center; box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .stage.fs-active { border-color: var(--gold); box-shadow: 0 0 36px rgba(250, 204, 21, 0.22); }
+    .meta {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px;
+      margin-bottom: 18px; font-size: 13px; color: var(--muted);
+    }
+    .pill {
+      padding: 3px 10px; border-radius: 999px; font-weight: 700; font-size: 12px;
+      background: #14532d; color: #86efac; border: 1px solid #4ade80;
+    }
+    .pill.fs { background: #2e2616; color: var(--gold); border-color: #ca8a04; }
+    .arrows {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px;
+      min-height: 64px;
+    }
+    .ball {
+      width: 56px; height: 56px; border-radius: 50%;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 28px; font-weight: 800; color: #fff;
+      background: radial-gradient(circle at 35% 30%, #38bdf8, #1d4ed8 72%, #1e3a8a);
+      border: 2px solid #93c5fd; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+    }
+    .ball.fs {
+      background: radial-gradient(circle at 35% 30%, #fde047, #d97706 72%, #92400e);
+      border-color: #fef08a; text-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+    }
+    .fs-row {
+      margin-top: 16px; padding-top: 14px; border-top: 1px dashed #334155;
+      display: flex; flex-direction: column; align-items: center; gap: 10px;
+    }
+    .status-line { font-size: 12px; color: var(--muted); text-align: center; }
+    .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; background: #64748b; }
+    .dot.live { background: #22c55e; box-shadow: 0 0 8px #22c55e; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <div class="brand">
+        <span class="badge">D8 LIVE</span>
+        <span>Audition D8 Overlay Share</span>
+      </div>
+      <form class="room-form" onsubmit="connectRoom(event)">
+        <input id="roomInput" placeholder="Mã phòng..." maxlength="12" autocomplete="off" />
+        <button type="submit">Kết nối</button>
+      </form>
+    </div>
+
+    <div id="stage" class="stage">
+      <div id="meta" class="meta">Nhập mã phòng 6 số từ tool để xem phím realtime</div>
+      <div id="arrows" class="arrows"></div>
+      <div id="fsRow" class="fs-row" style="display:none"></div>
+    </div>
+
+    <div class="status-line">
+      <span id="dot" class="dot"></span>
+      <span id="statusText">Chưa kết nối</span>
+    </div>
+  </div>
+
+  <script>
+    // Dán URL Firebase Realtime Database của bạn vào đây (VD: https://ten-du-an-default-rtdb.asia-southeast1.firebasedatabase.app)
+    const DEFAULT_FIREBASE_URL = "https://d8-4fun-default-rtdb.asia-southeast1.firebasedatabase.app";
+
+    const ARROWS = { "1": "↙", "2": "↓", "3": "↘", "4": "←", "6": "→", "7": "↖", "8": "↑", "9": "↗" };
+    let es = null;
+
+    function renderBalls(seq, isFs) {
+      return (seq || "").split("").map(d =>
+        `<span class="ball ${isFs ? "fs" : ""}">${ARROWS[d] || d}</span>`
+      ).join("");
+    }
+
+    function renderData(data) {
+      const stage = document.getElementById("stage");
+      const meta = document.getElementById("meta");
+      const arrows = document.getElementById("arrows");
+      const fsRow = document.getElementById("fsRow");
+
+      if (!data || data.status === "waiting" || !data.keys) {
+        stage.classList.remove("fs-active");
+        meta.innerHTML = `<span>Đang chờ ván mới...</span>`;
+        arrows.innerHTML = "";
+        fsRow.style.display = "none";
+        return;
+      }
+
+      const isFs = Boolean(data.is_fs);
+      stage.classList.toggle("fs-active", isFs);
+      const roomTag = data.room ? `<span>• ${data.room}</span>` : "";
+      const lvTag = data.lv ? `<span class="pill ${isFs ? "fs" : ""}">T${data.turn || 1} • LV${data.lv}_N${data.n}</span>` : "";
+      meta.innerHTML = `${lvTag} ${roomTag} ${isFs ? '<span class="pill fs">★ LƯỢT FREESTYLE</span>' : ""}`;
+
+      if (isFs && data.fs_keys) {
+        arrows.innerHTML = renderBalls(data.fs_keys, true);
+        fsRow.style.display = "flex";
+        fsRow.innerHTML = `<div style="font-size:12px;color:#fde047">Gợi ý FS: <b>${data.fs_name || "Freestyle"}</b> (${data.fs_keys}) • Nền: ${data.keys}</div>`;
+      } else {
+        arrows.innerHTML = renderBalls(data.keys, false);
+        if (data.fs_keys) {
+          fsRow.style.display = "flex";
+          fsRow.innerHTML = `<div style="font-size:12px;color:#94a3b8">Gợi ý FS tiếp theo: <b>${data.fs_name || ""}</b> (${data.fs_keys})</div>`;
+        } else {
+          fsRow.style.display = "none";
+        }
+      }
+    }
+
+    function startListen(room) {
+      const params = new URLSearchParams(location.search);
+      const fb = (params.get("fb") || DEFAULT_FIREBASE_URL).replace(/\/+$/, "");
+      const dot = document.getElementById("dot");
+      const st = document.getElementById("statusText");
+
+      if (!fb) {
+        st.textContent = "Chưa cấu hình DEFAULT_FIREBASE_URL trong web/index.html";
+        return;
+      }
+      if (es) { es.close(); es = null; }
+
+      const url = `${fb}/rooms/${encodeURIComponent(room)}.json`;
+      st.textContent = `Đang kết nối phòng ${room}...`;
+      es = new EventSource(url);
+      es.addEventListener("put", (e) => {
+        dot.classList.add("live");
+        st.textContent = `Đang xem trực tiếp phòng ${room} (Firebase Realtime)`;
+        try {
+          const msg = JSON.parse(e.data);
+          renderData(msg.data);
+        } catch {}
+      });
+      es.onerror = () => {
+        dot.classList.remove("live");
+        st.textContent = `Mất kết nối phòng ${room}, đang tự kết nối lại...`;
+      };
+    }
+
+    function connectRoom(e) {
+      e.preventDefault();
+      const code = document.getElementById("roomInput").value.trim();
+      if (!code) return;
+      const u = new URL(location.href);
+      u.searchParams.set("room", code);
+      history.replaceState(null, "", u.toString());
+      startListen(code);
+    }
+
+    const initRoom = new URLSearchParams(location.search).get("room");
+    if (initRoom) {
+      document.getElementById("roomInput").value = initRoom;
+      startListen(initRoom);
+    }
+  </script>
+</body>
+</html>
