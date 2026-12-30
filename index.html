@@ -3,265 +3,293 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Audition D8 Live</title>
+  <title>Audition D8 Live Overlay</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%;
+      min-height: 100dvh;
+    }
     body {
-      min-height: 100vh;
-      background: #0b0f17;
-      color: #e2e8f0;
+      background: radial-gradient(circle at 50% 15%, #10192e 0%, #070b14 70%);
+      color: #f1f5f9;
       font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 20px 14px;
-      gap: 12px;
+      justify-content: center;
+      padding: clamp(8px, 2vw, 18px);
+      gap: clamp(8px, 1.5vw, 14px);
     }
-    .topbar {
-      width: 100%;
-      max-width: 760px;
-      background: #111622;
+    .mini-pill {
+      background: #0d1321;
       border: 1px solid #1e293b;
-      border-radius: 10px;
-      padding: 8px 12px;
+      border-radius: 12px;
+      padding: 7px 12px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
+      width: 100%;
+      max-width: min(96vw, 860px);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
     }
-    .left { display: flex; align-items: center; gap: 8px; }
-    .tag {
-      padding: 2px 7px;
-      border-radius: 5px;
-      font-size: 11px;
-      font-weight: 700;
-      background: #1e293b;
-      color: #e2e8f0;
+    .pill-left { display: flex; align-items: center; gap: 8px; }
+    .d8-tag {
+      padding: 2px 7px; border-radius: 6px; font-size: 11px; font-weight: 700;
+      background: #102a43; color: #38bdf8; border: 1px solid #1e4976;
     }
-    .meta { font-size: 12px; color: #94a3b8; font-weight: 500; }
+    .room-meta { font-size: 12px; color: #94a3b8; font-weight: 600; }
     .dot {
-      display: inline-block;
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: #475569;
-      margin-right: 6px;
-      vertical-align: middle;
+      display: inline-block; width: 8px; height: 8px; border-radius: 50%;
+      background: #64748b; margin-right: 4px; vertical-align: middle;
     }
-    .dot.live { background: #22c55e; }
-    .controls { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-    .input {
-      background: #0b0f17;
+    .dot.live { background: #22c55e; box-shadow: 0 0 8px #22c55e; }
+    .pill-right { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .pill-input {
+      background: #182234; border: 1px solid #334155; color: #f8fafc;
+      border-radius: 6px; padding: 4px 8px; font-size: 12px; width: 92px;
+      font-family: ui-monospace, monospace; letter-spacing: 1px; outline: none;
+    }
+    .pill-input:focus { border-color: #38bdf8; }
+    .pill-btn {
+      height: 26px; padding: 0 9px; border-radius: 6px; font-size: 11px; font-weight: 600;
+      background: #1e293b; border: 1px solid #334155; color: #e2e8f0; cursor: pointer;
+      text-decoration: none; display: inline-flex; align-items: center;
+    }
+    .pill-btn:hover { filter: brightness(1.15); }
+    .pill-btn.primary { background: #15803d; border-color: #4ade80; color: #fff; }
+    .pill-btn.studio { background: #1e1b4b; border-color: #818cf8; color: #c7d2fe; }
+    .mode-switch {
+      display: inline-flex;
+      background: #141c2f;
       border: 1px solid #334155;
-      color: #f8fafc;
-      border-radius: 6px;
-      padding: 4px 8px;
-      font-size: 12px;
-      width: 90px;
-      font-family: ui-monospace, monospace;
-      letter-spacing: 0.5px;
-      outline: none;
-    }
-    .input:focus { border-color: #38bdf8; }
-    .btn {
-      height: 26px;
-      padding: 0 10px;
-      border-radius: 6px;
-      font-size: 12px;
-      font-weight: 600;
-      background: #182030;
-      border: 1px solid #2a364c;
-      color: #cbd5e1;
-      cursor: pointer;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-    }
-    .btn:hover { background: #1e293b; color: #f8fafc; }
-    .btn.primary { background: #0284c7; border-color: #0284c7; color: #fff; }
-    .btn.primary:hover { background: #0369a1; }
-    .seg {
-      display: inline-flex;
-      background: #0b0f17;
-      border: 1px solid #2a364c;
-      border-radius: 6px;
+      border-radius: 7px;
       padding: 2px;
       gap: 2px;
     }
-    .seg button {
+    .mode-tab {
       height: 22px;
       padding: 0 8px;
-      border-radius: 4px;
+      border-radius: 5px;
       border: none;
       background: transparent;
       color: #94a3b8;
       font-size: 11px;
       font-weight: 600;
       cursor: pointer;
+      transition: all 0.14s ease;
     }
-    .seg button.active { background: #1e293b; color: #f8fafc; }
+    .mode-tab:hover { color: #e2e8f0; }
+    .mode-tab.active {
+      background: #241338;
+      color: #e9d5ff;
+      box-shadow: inset 0 0 0 1px #a855f7;
+    }
 
     .board {
       width: 100%;
-      max-width: 760px;
+      max-width: min(96vw, 860px);
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: clamp(5px, 1vw, 8px);
     }
     .board-hdr {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      padding: 2px 4px;
-      font-size: 12px;
+      gap: 6px;
+      padding: 0 6px;
+      font-size: clamp(11px, 1.3vw, 12.5px);
       color: #94a3b8;
     }
-    .board-hdr b { color: #e2e8f0; font-weight: 600; }
-
-    .row-card {
-      background: #111622;
-      border: 1px solid #1e293b;
-      border-radius: 10px;
-      padding: 6px 12px;
+    .player-row {
+      background: #0d1321;
+      border: 1.5px solid #1e293b;
+      border-radius: 13px;
+      padding: clamp(5px, 0.9vw, 8px) clamp(8px, 1.4vw, 14px);
       display: flex;
       align-items: center;
-      gap: 10px;
-      min-height: 58px;
-      overflow-x: auto;
+      gap: clamp(6px, 1.1vw, 12px);
+      min-height: clamp(46px, 6.2vw, 66px);
+      transition: all 0.16s ease;
     }
-    .row-card.current {
-      border: 1.5px solid #eab308;
-      background: #17181f;
+    /* Khung vàng cho lượt đang nhảy */
+    .player-row.row-current {
+      border: 2px solid #facc15;
+      background: linear-gradient(90deg, rgba(250, 204, 21, 0.2), rgba(202, 138, 4, 0.08) 45%, #0d1321 80%);
+      box-shadow: 0 0 24px rgba(250, 204, 21, 0.26);
     }
-    .row-card.next {
-      border: 1px solid #38bdf8;
-      background: #111927;
+    /* Lượt chuẩn bị tiếp theo (mũi tên chỉ) */
+    .player-row.row-next {
+      border: 1.5px solid #38bdf8;
+      background: linear-gradient(90deg, rgba(56, 189, 248, 0.14), #0d1321 50%);
+      box-shadow: 0 0 16px rgba(56, 189, 248, 0.16);
     }
-    .row-card.dim { opacity: 0.45; }
+    .player-row.row-dim { opacity: 0.48; }
 
-    .single-box {
-      background: #111622;
-      border: 1px solid #1e293b;
-      border-radius: 10px;
+    /* Khối 1 hàng (Nền + Freestyle) */
+    .single-card {
+      background: #0d1321;
+      border: 1.5px solid #4ade80;
+      border-radius: 16px;
       overflow: hidden;
+      box-shadow: 0 0 22px rgba(74, 222, 128, 0.16);
     }
-    .single-box.is-fs { border: 1.5px solid #eab308; }
+    .single-card.is-fs {
+      border: 2px solid #facc15;
+      box-shadow: 0 0 26px rgba(250, 204, 21, 0.28);
+    }
     .single-line {
-      padding: 8px 12px;
+      padding: clamp(6px, 1vw, 9px) clamp(8px, 1.5vw, 14px);
       display: flex;
       align-items: center;
-      gap: 10px;
-      min-height: 58px;
-      overflow-x: auto;
+      gap: clamp(6px, 1.1vw, 12px);
+      min-height: clamp(50px, 6.5vw, 68px);
     }
     .single-line + .single-line {
       border-top: 1px solid #1e293b;
+      background: rgba(36, 19, 56, 0.32);
+    }
+    .single-card.is-fs .single-line.fs-line {
+      background: rgba(202, 138, 4, 0.14);
     }
 
-    .ptr {
-      width: 18px;
-      text-align: center;
-      font-size: 14px;
-      font-weight: 700;
-      flex-shrink: 0;
-      color: #334155;
-    }
-    .ptr.cur { color: #eab308; }
-    .ptr.next { color: #38bdf8; }
-
-    .badge {
-      min-width: 72px;
-      height: 24px;
-      padding: 0 8px;
-      border-radius: 5px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 11px;
-      font-weight: 600;
-      white-space: nowrap;
-      flex-shrink: 0;
-      background: #182030;
-      border: 1px solid #2a364c;
-      color: #cbd5e1;
-    }
-    .badge.cur { border-color: #eab308; color: #fde047; background: #1f1c12; }
-    .badge.next { border-color: #38bdf8; color: #7dd3fc; background: #102033; }
-
-    .arrows {
+    .pointer-col {
+      width: clamp(16px, 2.2vw, 24px);
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
+      flex-shrink: 0;
+      font-size: clamp(14px, 1.8vw, 18px);
+      font-weight: 900;
+    }
+    .ptr-current { color: #facc15; }
+    .ptr-next {
+      color: #38bdf8;
+      animation: nudge 0.75s ease-in-out infinite;
+    }
+    @keyframes nudge {
+      0%, 100% { transform: translateX(0); opacity: 0.85; }
+      50% { transform: translateX(4px); opacity: 1; }
+    }
+
+    .slot-badge {
+      min-width: clamp(54px, 8.5vw, 84px);
+      height: clamp(22px, 2.8vw, 26px);
+      padding: 0 clamp(6px, 0.9vw, 10px);
+      border-radius: 13px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      font-size: clamp(10px, 1.2vw, 11.5px);
+      font-weight: 700;
+      white-space: nowrap;
+      flex-shrink: 0;
+      background: #182234;
+      border: 1px solid #334155;
+      color: #cbd5e1;
+    }
+    .slot-badge.base { background: #14532d; border-color: #4ade80; color: #86efac; }
+    .slot-badge.current { background: #2e2616; border-color: #facc15; color: #fde047; }
+    .slot-badge.next { background: #0c2d48; border-color: #38bdf8; color: #7dd3fc; }
+    .slot-badge.fs { background: #241338; border-color: #a855f7; color: #d8b4fe; }
+    .slot-badge.fs-hot { background: #2e2616; border-color: #ca8a04; color: #facc15; }
+
+    /* Native responsive scaling matching Audition in-game arrow bar (50px @ 1080p desktop, auto-fits 6..9 keys on mobile/narrow browser) */
+    .arrows-group {
+      --key-count: 8;
+      --arrow-sz: clamp(24px, min(5.2vw, calc((100vw - 220px) / var(--key-count))), 52px);
+      --arrow-gap: clamp(2px, 0.65vw, 7px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--arrow-gap);
       flex: 1;
       min-width: 0;
     }
     .arrow-img {
-      width: 44px;
-      height: 44px;
+      width: var(--arrow-sz);
+      height: var(--arrow-sz);
       object-fit: contain;
       display: block;
       user-select: none;
       -webkit-user-drag: none;
+      filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.45));
     }
-    .right-tag {
-      min-width: 78px;
-      text-align: right;
-      font-size: 11px;
-      font-weight: 600;
+
+    .tag-right {
+      min-width: clamp(58px, 9.5vw, 90px);
+      height: clamp(21px, 2.6vw, 24px);
+      padding: 0 clamp(5px, 0.8vw, 8px);
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: clamp(9.5px, 1.15vw, 11px);
+      font-weight: 700;
       white-space: nowrap;
       flex-shrink: 0;
       color: #64748b;
     }
-    .right-tag.cur { color: #fde047; }
-    .right-tag.next { color: #38bdf8; }
+    .tag-right.now { background: #2e2616; border: 1px solid #facc15; color: #fde047; }
+    .tag-right.next { background: #0c2d48; border: 1px solid #38bdf8; color: #7dd3fc; }
+    .tag-right.fs { background: #241338; border: 1px solid #a855f7; color: #d8b4fe; }
+    .tag-right.fs-hot { background: #2e2616; border: 1px solid #ca8a04; color: #facc15; }
 
-    .fs-sub {
-      padding: 5px 12px 6px 40px;
+    .fs-inline-hint {
+      width: 100%;
+      padding: 4px clamp(8px, 1.4vw, 14px) 6px clamp(28px, 4vw, 48px);
       display: flex;
       align-items: center;
       gap: 8px;
-      border-top: 1px solid #1e293b;
-      background: #131620;
+      border-top: 1px dashed rgba(250, 204, 21, 0.28);
+      background: rgba(202, 138, 4, 0.08);
     }
-    .fs-sub .arrow-img { width: 34px; height: 34px; }
+    .fs-inline-hint .arrows-group {
+      --arrow-sz: clamp(22px, min(4.2vw, calc((100vw - 220px) / var(--key-count))), 40px);
+    }
+    .idle-msg {
+      color: #94a3b8; font-size: 13px; font-weight: 600; text-align: center; width: 100%;
+      padding: 14px;
+    }
 
-    .idle {
-      color: #64748b;
-      font-size: 13px;
-      text-align: center;
-      width: 100%;
-      padding: 16px;
-    }
-    @media (max-width: 620px) {
-      .arrow-img { width: 34px; height: 34px; }
-      .arrows { gap: 4px; }
-      .badge { min-width: 58px; font-size: 10px; }
-      .right-tag { min-width: 60px; font-size: 10px; }
-      .row-card, .single-line { min-height: 48px; padding: 5px 8px; gap: 6px; }
+    /* Ultra-compact mobile phones (< 480px): hide non-essential right text on inactive rows so arrows stay big & crisp */
+    @media (max-width: 480px) {
+      .arrows-group {
+        --arrow-sz: clamp(24px, calc((100vw - 148px) / var(--key-count)), 38px);
+        --arrow-gap: 2px;
+      }
+      .tag-right { min-width: 48px; }
+      .player-row.row-dim .tag-right { display: none; }
+      .mini-pill { padding: 6px 8px; }
     }
   </style>
 </head>
 <body>
-  <div class="topbar">
-    <div class="left">
-      <span class="tag">D8</span>
-      <span class="meta"><span id="dot" class="dot"></span><span id="statusText">Chưa kết nối</span></span>
+  <div class="mini-pill">
+    <div class="pill-left">
+      <span class="d8-tag">D8</span>
+      <span class="room-meta"><span id="dot" class="dot"></span><span id="statusText">Chưa kết nối</span></span>
     </div>
-    <form class="controls" onsubmit="connectRoom(event)">
-      <input id="roomInput" class="input" placeholder="Mã phòng" maxlength="12" autocomplete="off" />
-      <button type="submit" class="btn primary">Vào</button>
-      <div class="seg" role="group">
-        <button type="button" id="modeSingleBtn" onclick="setLayoutMode('single')">1 Hàng</button>
-        <button type="button" id="modeMultiBtn" class="active" onclick="setLayoutMode('multi')">N1 → N6</button>
+    <form class="pill-right" onsubmit="connectRoom(event)">
+      <input id="roomInput" class="pill-input" placeholder="Mã phòng" maxlength="12" autocomplete="off" />
+      <button type="submit" class="pill-btn primary">Vào</button>
+      <div class="mode-switch" role="group" aria-label="Chế độ hiển thị">
+        <button type="button" id="modeSingleBtn" class="mode-tab" onclick="setLayoutMode('single')">1 Hàng</button>
+        <button type="button" id="modeMultiBtn" class="mode-tab active" onclick="setLayoutMode('multi')">N1 → N6</button>
       </div>
-      <a id="studioLink" href="studio.html" class="btn">Studio</a>
+      <a id="studioLink" href="studio.html" class="pill-btn studio" title="Mở trình soạn Profile & Skill">Studio</a>
     </form>
   </div>
 
   <div id="board" class="board">
-    <div class="row-card"><div class="idle">Nhập mã phòng 6 số từ tool để xem trực tiếp</div></div>
+    <div class="player-row">
+      <div class="idle-msg">Nhập mã phòng 6 số từ tool để xem trực tiếp</div>
+    </div>
   </div>
 
   <script src="arrows.js"></script>
@@ -272,9 +300,12 @@
     let layoutMode = localStorage.getItem("d8_web_mode") === "single" ? "single" : "multi";
 
     function syncModeButtons() {
-      document.getElementById("modeSingleBtn").classList.toggle("active", layoutMode === "single");
-      document.getElementById("modeMultiBtn").classList.toggle("active", layoutMode === "multi");
+      const sBtn = document.getElementById("modeSingleBtn");
+      const mBtn = document.getElementById("modeMultiBtn");
+      if (sBtn) sBtn.classList.toggle("active", layoutMode === "single");
+      if (mBtn) mBtn.classList.toggle("active", layoutMode === "multi");
     }
+
     function setLayoutMode(mode) {
       layoutMode = mode === "single" ? "single" : "multi";
       try { localStorage.setItem("d8_web_mode", layoutMode); } catch {}
@@ -290,11 +321,16 @@
       }).join("");
     }
 
+    function arrowsStyle(seq) {
+      const cnt = Math.max(6, Math.min(11, (seq || "").length || 6));
+      return `style="--key-count:${cnt}"`;
+    }
+
     function renderData(data) {
       lastData = data;
       const board = document.getElementById("board");
       if (!data || data.status === "waiting" || (!data.keys && !data.fs_keys)) {
-        board.innerHTML = `<div class="row-card"><div class="idle">Đang chờ ván mới...</div></div>`;
+        board.innerHTML = `<div class="player-row"><div class="idle-msg">Đang chờ ván mới...</div></div>`;
         return;
       }
 
@@ -307,29 +343,32 @@
       const isFs = Boolean(data.is_fs);
       const stepName = data.fs_name || "Freestyle";
 
+      // MODE 1: 1 Hàng gọn (hiển thị phím Nền + phím Freestyle)
       if (layoutMode === "single") {
+        const hasBase = Boolean(data.keys);
+        const hasFs = Boolean(data.fs_keys);
         let html = `
           <div class="board-hdr">
-            <span><b>Turn ${turn} · LV${lv}</b> (N${curN}/6)</span>
-            <span>${players > 0 ? `${players}P${mySlot ? ` · S${mySlot}` : ""}` : "1 Hàng"}</span>
+            <span><b>Turn ${turn} • LV${lv}</b> (Nhịp N${curN}/6)</span>
+            <span>${players > 0 ? `Phòng <b>${players} người</b>${mySlot ? ` • Host: S${mySlot}` : ""}` : "Chế độ 1 Hàng (Nền + FS)"}</span>
           </div>
-          <div class="single-box ${isFs ? "is-fs" : ""}">
+          <div class="single-card ${isFs ? "is-fs" : ""}">
         `;
-        if (data.keys) {
+        if (hasBase) {
           html += `
             <div class="single-line">
-              <span class="badge ${isFs ? "cur" : ""}">LV${lv}·N${curN}</span>
-              <div class="arrows">${renderArrows(data.keys)}</div>
-              <span class="right-tag ${isFs ? "cur" : ""}">${isFs ? "Đang nhảy" : "Nền"}</span>
+              <span class="slot-badge ${isFs ? "current" : "base"}">LV${lv}•N${curN}</span>
+              <div class="arrows-group" ${arrowsStyle(data.keys)}>${renderArrows(data.keys)}</div>
+              <span class="tag-right ${isFs ? "now" : ""}">${isFs ? "ĐANG NHẢY" : "NỀN D8"}</span>
             </div>
           `;
         }
-        if (data.fs_keys) {
+        if (hasFs) {
           html += `
-            <div class="single-line">
-              <span class="badge ${isFs ? "cur" : ""}">FS</span>
-              <div class="arrows">${renderArrows(data.fs_keys)}</div>
-              <span class="right-tag ${isFs ? "cur" : ""}">${stepName}</span>
+            <div class="single-line fs-line">
+              <span class="slot-badge ${isFs ? "fs-hot" : "fs"}">${isFs ? "FS" : "FS"}</span>
+              <div class="arrows-group" ${arrowsStyle(data.fs_keys)}>${renderArrows(data.fs_keys)}</div>
+              <span class="tag-right ${isFs ? "fs-hot" : "fs"}">${stepName}</span>
             </div>
           `;
         }
@@ -338,92 +377,143 @@
         return;
       }
 
-      // Mode 2: Profile ordered list (Skill Nối / Team Partner) or N1 -> N6
+      // MODE 2A: Profile có List nhịp cố định (Skill Nối 6P / D8 Team Partner)
       const profList = data.profile_list && Array.isArray(data.profile_list.beats) && data.profile_list.beats.length > 0
-        ? data.profile_list : null;
+        ? data.profile_list
+        : null;
 
       if (profList) {
         const total = profList.beats.length;
         const curIdx = (curN - 1) % total;
         const nextIdx = (curIdx + 1) % total;
-        let html = `
+        let rowsHtml = `
           <div class="board-hdr">
-            <span><b>Turn ${turn} · LV${lv}</b> (N${curN}/6) · <b>${profList.profile_name}</b> / ${profList.list_name}</span>
-            <span>${players > 0 ? `${players}P${mySlot ? ` · S${mySlot}` : ""}` : `${total} nhịp`}</span>
+            <span><b>Turn ${turn} • LV${lv}</b> (Nhịp N${curN}/6) • <b style="color:#c7d2fe">${profList.profile_name}</b> · ${profList.list_name}</span>
+            <span>${players > 0 ? `Phòng <b>${players} người</b>${mySlot ? ` • Host: S${mySlot}` : ""}` : `${total} nhịp`}</span>
           </div>
         `;
         for (let i = 0; i < total; i++) {
           const b = profList.beats[i] || {};
-          const isCur = i === curIdx;
+          const isCurrent = i === curIdx;
           const isNext = i === nextIdx && total > 1;
-          const isDim = i < curIdx && !isNext;
+          const isPassed = i < curIdx && !isNext;
           const slot = players > 0 ? ((i % players) + 1) : 0;
+          const rowCls = isCurrent ? "row-current" : isNext ? "row-next" : isPassed ? "row-dim" : "";
+          const ptrHtml = isNext
+            ? `<span class="ptr-next" title="Chuẩn bị lượt tiếp theo">➤</span>`
+            : isCurrent
+              ? `<span class="ptr-current" title="Đang ở lượt này">▶</span>`
+              : `<span style="color:#334155">•</span>`;
+          const slotCls = isCurrent ? "current" : isNext ? "next" : "";
           const baseLbl = b.label || `N${i + 1}`;
-          const lbl = slot > 0 && total === 6 ? `${baseLbl} · S${slot}` : baseLbl;
-          html += `
-            <div class="row-card ${isCur ? "current" : isNext ? "next" : isDim ? "dim" : ""}">
-              <div class="ptr ${isCur ? "cur" : isNext ? "next" : ""}">${isNext ? "→" : isCur ? "▸" : ""}</div>
-              <span class="badge ${isCur ? "cur" : isNext ? "next" : ""}">${lbl}</span>
-              <div class="arrows">${b.keys ? renderArrows(b.keys) : `<span class="meta">—</span>`}</div>
-              <span class="right-tag ${isCur ? "cur" : isNext ? "next" : ""}">${isCur ? (b.name || "Đang nhảy") : isNext ? "Chuẩn bị" : ""}</span>
+          const slotText = slot > 0 && total === 6 ? `${baseLbl} · S${slot}` : baseLbl;
+          let rightCls = "";
+          let rightText = isPassed ? "Đã qua" : "Chờ lượt";
+          if (isCurrent) {
+            rightCls = "now";
+            rightText = b.name || "ĐANG NHẢY";
+          } else if (isNext) {
+            rightCls = "next";
+            rightText = (curN === 6 && nextIdx === 0) ? `LV${lv < 9 ? lv + 1 : 6}` : "CHUẨN BỊ";
+          }
+          rowsHtml += `
+            <div class="player-row ${rowCls}">
+              <div class="pointer-col">${ptrHtml}</div>
+              <span class="slot-badge ${slotCls}">${slotText}</span>
+              <div class="arrows-group" ${arrowsStyle(b.keys)}>${b.keys ? renderArrows(b.keys) : `<span style="font-size:12px;color:#475569">—</span>`}</div>
+              <span class="tag-right ${rightCls}">${rightText}</span>
             </div>
           `;
         }
-        board.innerHTML = html;
+        board.innerHTML = rowsHtml;
         return;
       }
 
+      // MODE 2B: Mặc định hiển thị sẵn đủ 6 dòng N1 → N6
       const nextN = curN < 6 ? curN + 1 : 1;
-      let html = `
+      let rowsHtml = `
         <div class="board-hdr">
-          <span><b>Turn ${turn} · LV${lv}</b> (N${curN}/6)</span>
-          <span>${players > 0 ? `${players}P${mySlot ? ` · S${mySlot}` : ""}` : "N1 → N6"}</span>
+          <span><b>Turn ${turn} • LV${lv}</b> (Đang ở <b>N${curN}</b> • Chuẩn bị <b>N${nextN}</b>)</span>
+          <span>${players > 0 ? `Phòng <b>${players} người</b>${mySlot ? ` • Host: S${mySlot}` : ""}` : "Hiển thị sẵn N1 → N6"}</span>
         </div>
       `;
 
       for (let b = 1; b <= 6; b++) {
-        const isCur = b === curN;
+        const isCurrent = b === curN;
         const isNext = b === nextN;
-        const isDim = b < curN && !isNext;
+        const isPassed = b < curN && !isNext;
         const slot = players > 0 ? (((b - 1) % players) + 1) : 0;
-        const isHostFs = isCur && isFs && Boolean(data.fs_keys);
+        const isHostFsRow = isCurrent && isFs && Boolean(data.fs_keys);
 
         let beatKeys = "";
-        if (isCur) beatKeys = data.keys || (isHostFs ? data.fs_keys : "");
-        else if (lvBeats[b - 1]) beatKeys = lvBeats[b - 1];
+        if (isCurrent) {
+          beatKeys = data.keys || (isHostFsRow ? data.fs_keys : "");
+        } else if (lvBeats[b - 1]) {
+          beatKeys = lvBeats[b - 1];
+        }
 
-        const lbl = slot > 0 ? `N${b} · S${slot}` : `N${b}`;
-        const rightTxt = isCur ? (isHostFs ? `FS · ${stepName}` : "Đang nhảy")
-          : isNext ? (curN === 6 ? `Chuẩn bị LV${lv < 9 ? lv + 1 : 6}` : "Chuẩn bị")
-          : (isDim ? "Đã qua" : "");
+        const rowCls = isCurrent
+          ? "row-current"
+          : isNext
+            ? "row-next"
+            : isPassed
+              ? "row-dim"
+              : "";
+
+        const ptrHtml = isNext
+          ? `<span class="ptr-next" title="Chuẩn bị lượt tiếp theo">➤</span>`
+          : isCurrent
+            ? `<span class="ptr-current" title="Đang ở lượt này">▶</span>`
+            : `<span style="color:#334155">•</span>`;
+
+        const slotCls = isCurrent ? "current" : isNext ? "next" : "";
+        const slotText = slot > 0 ? `N${b} · S${slot}` : `N${b}`;
+
+        let rightCls = "";
+        let rightText = isPassed ? "Đã qua" : "Chờ lượt";
+        if (isCurrent) {
+          rightCls = "now";
+          rightText = isHostFsRow ? `FS · ${stepName}` : "ĐANG NHẢY";
+        } else if (isNext) {
+          rightCls = "next";
+          rightText = curN === 6 ? `LV${lv < 9 ? lv + 1 : 6}` : "CHUẨN BỊ";
+        }
 
         const arrowsHtml = (isNext && curN === 6)
-          ? `<span class="meta" style="color:#38bdf8">Chuẩn bị sang LV${lv < 9 ? lv + 1 : 6} (N1)</span>`
-          : (beatKeys ? renderArrows(beatKeys) : `<span class="meta">—</span>`);
+          ? `<span style="font-size:12px;color:#7dd3fc;font-weight:600">Chuẩn bị sang LV${lv < 9 ? lv + 1 : 6} (N1)...</span>`
+          : (beatKeys ? renderArrows(beatKeys) : `<span style="font-size:12px;color:#475569">—</span>`);
 
-        const fsSub = (isHostFs && data.keys)
-          ? `<div class="fs-sub"><span class="badge cur" style="min-width:48px">FS</span><div class="arrows" style="justify-content:flex-start">${renderArrows(data.fs_keys)}</div><span class="right-tag cur">${stepName}</span></div>`
+        const fsHintHtml = (isHostFsRow && data.keys)
+          ? `
+            <div class="fs-inline-hint">
+              <span class="slot-badge fs-hot" style="min-width:52px;height:22px;font-size:10px">FS</span>
+              <div class="arrows-group" ${arrowsStyle(data.fs_keys)} style="justify-content:flex-start">${renderArrows(data.fs_keys)}</div>
+              <span class="tag-right fs-hot" style="height:22px;font-size:10px">${stepName}</span>
+            </div>
+          `
           : "";
 
-        html += `
-          <div style="border-radius:10px;overflow:hidden">
-            <div class="row-card ${isCur ? "current" : isNext ? "next" : isDim ? "dim" : ""}" style="${fsSub ? "border-bottom-left-radius:0;border-bottom-right-radius:0" : ""}">
-              <div class="ptr ${isCur ? "cur" : isNext ? "next" : ""}">${isNext ? "→" : isCur ? "▸" : ""}</div>
-              <span class="badge ${isCur ? "cur" : isNext ? "next" : ""}">${lbl}</span>
-              <div class="arrows">${arrowsHtml}</div>
-              <span class="right-tag ${isCur ? "cur" : isNext ? "next" : ""}">${rightTxt}</span>
+        rowsHtml += `
+          <div style="display:flex;flex-direction:column;border-radius:13px;overflow:hidden">
+            <div class="player-row ${rowCls}" style="${fsHintHtml ? "border-bottom-left-radius:0;border-bottom-right-radius:0" : ""}">
+              <div class="pointer-col">${ptrHtml}</div>
+              <span class="slot-badge ${slotCls}">${slotText}</span>
+              <div class="arrows-group" ${arrowsStyle(beatKeys)}>${arrowsHtml}</div>
+              <span class="tag-right ${rightCls}">${rightText}</span>
             </div>
-            ${fsSub}
+            ${fsHintHtml}
           </div>
         `;
       }
-      board.innerHTML = html;
+
+      board.innerHTML = rowsHtml;
     }
 
     function startListen(room) {
       const params = new URLSearchParams(location.search);
       const fb = (params.get("fb") || DEFAULT_FIREBASE_URL).replace(/\/+$/, "");
-      document.getElementById("studioLink").href = `studio.html?room=${encodeURIComponent(room)}`;
+      const sLink = document.getElementById("studioLink");
+      if (sLink) sLink.href = `studio.html?room=${encodeURIComponent(room)}`;
       const dot = document.getElementById("dot");
       const st = document.getElementById("statusText");
       if (es) { es.close(); es = null; }
@@ -434,7 +524,7 @@
         dot.classList.add("live");
         try {
           const msg = JSON.parse(e.data);
-          const rInfo = msg.data && msg.data.room ? ` · ${msg.data.room}` : "";
+          const rInfo = msg.data && msg.data.room ? ` • ${msg.data.room}` : "";
           st.textContent = `Phòng ${room}${rInfo}`;
           renderData(msg.data);
         } catch {}
