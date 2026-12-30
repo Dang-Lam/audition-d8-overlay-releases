@@ -3,129 +3,128 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Audition D8 — Skill Studio (Profile & List)</title>
+  <title>Audition D8 — Skill Studio</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       min-height: 100vh;
-      background: radial-gradient(circle at 50% 10%, #10192e 0%, #070b14 70%);
-      color: #f1f5f9;
+      background: #0b0f17;
+      color: #e2e8f0;
       font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
       padding: 16px;
     }
-    .wrap { max-width: 1180px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
+    .wrap { max-width: 1140px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
     .card {
-      background: #0d1321;
+      background: #111622;
       border: 1px solid #1e293b;
-      border-radius: 13px;
+      border-radius: 10px;
       padding: 12px 14px;
-      box-shadow: 0 8px 24px rgba(0,0,0,0.4);
     }
     .row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
     .between { justify-content: space-between; }
+    .sep { border-top: 1px solid #1e293b; padding-top: 10px; margin-top: 10px; }
     .tag {
-      padding: 2px 8px; border-radius: 6px; font-size: 11px; font-weight: 800;
-      background: #102a43; color: #38bdf8; border: 1px solid #1e4976;
+      padding: 2px 7px; border-radius: 5px; font-size: 11px; font-weight: 700;
+      background: #1e293b; color: #e2e8f0;
     }
-    .title { font-size: 15px; font-weight: 700; }
+    .title { font-size: 14px; font-weight: 700; color: #f8fafc; }
+    .label-sm { font-size: 11px; font-weight: 700; color: #64748b; text-transform: uppercase; letter-spacing: 0.4px; }
     .muted { color: #94a3b8; font-size: 12px; }
+
     .btn {
-      height: 28px; padding: 0 10px; border-radius: 7px; font-size: 11.5px; font-weight: 600;
-      background: #182234; border: 1px solid #334155; color: #e2e8f0; cursor: pointer;
-      display: inline-flex; align-items: center; gap: 5px; text-decoration: none;
+      height: 28px; padding: 0 10px; border-radius: 6px; font-size: 12px; font-weight: 600;
+      background: #182030; border: 1px solid #2a364c; color: #cbd5e1; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 4px; text-decoration: none;
     }
-    .btn:hover { filter: brightness(1.16); border-color: #475569; }
-    .btn.primary { background: #15803d; border-color: #4ade80; color: #fff; }
-    .btn.sky { background: #0c4a6e; border-color: #38bdf8; color: #e0f2fe; }
-    .btn.purple { background: #241338; border-color: #a855f7; color: #e9d5ff; }
-    .btn.amber { background: #2e2616; border-color: #ca8a04; color: #fde047; }
-    .btn.danger { background: #2d121d; border-color: #9f1239; color: #fda4af; }
-    .btn.active-tab { background: #0c4a6e; border-color: #38bdf8; color: #fff; }
-    .btn.active-list { background: #2e1065; border-color: #a855f7; color: #f3e8ff; }
+    .btn:hover { background: #1e293b; color: #f8fafc; }
+    .btn.primary { background: #0284c7; border-color: #0284c7; color: #fff; }
+    .btn.primary:hover { background: #0369a1; }
+    .btn.active { background: #1e293b; border-color: #38bdf8; color: #f8fafc; }
+    .btn.danger { color: #f87171; }
+    .btn.danger:hover { border-color: #7f1d1d; background: #1f1215; }
+    .btn.dashed { border-style: dashed; color: #94a3b8; }
+
     .input {
-      background: #070b14; border: 1px solid #334155; color: #f8fafc;
-      border-radius: 7px; padding: 5px 9px; font-size: 12px; outline: none;
+      background: #0b0f17; border: 1px solid #2a364c; color: #f8fafc;
+      border-radius: 6px; padding: 5px 9px; font-size: 12px; outline: none;
     }
     .input:focus { border-color: #38bdf8; }
-    .sep { border-top: 1px solid #1e293b; padding-top: 10px; margin-top: 10px; }
-    .grid-main { display: grid; grid-template-columns: 420px 1fr; gap: 12px; align-items: start; }
-    @media (max-width: 920px) { .grid-main { grid-template-columns: 1fr; } }
 
-    .arrow-badge {
-      width: 26px; height: 26px; border-radius: 999px; display: inline-flex;
-      align-items: center; justify-content: center; flex-shrink: 0;
-      background: radial-gradient(circle at 35% 30%, #38bdf8, #1d4ed8 72%, #0f172a 100%);
-      border: 1.5px solid #93c5fd; box-shadow: 0 2px 4px rgba(0,0,0,0.4);
-    }
-    .arrow-badge.fs {
-      background: radial-gradient(circle at 35% 30%, #fef08a, #ca8a04 72%, #422006 100%);
-      border-color: #fde047; box-shadow: 0 0 8px rgba(250,204,21,0.45);
-    }
-    .arrow-badge.sm { width: 22px; height: 22px; }
+    .grid-main { display: grid; grid-template-columns: 400px 1fr; gap: 12px; align-items: start; }
+    @media (max-width: 900px) { .grid-main { grid-template-columns: 1fr; } }
 
-    .lib-list { display: flex; flex-direction: column; gap: 6px; max-height: 290px; overflow-y: auto; padding-right: 4px; }
+    .arrows-wrap { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+    .arrow-img {
+      width: 30px; height: 30px; object-fit: contain; display: block;
+      user-select: none; -webkit-user-drag: none;
+    }
+    .arrow-img.sm { width: 24px; height: 24px; }
+
+    .lib-list { display: flex; flex-direction: column; gap: 4px; max-height: 300px; overflow-y: auto; padding-right: 4px; }
     .lib-item {
-      width: 100%; text-align: left; background: #070b14; border: 1px solid #1e293b;
-      border-radius: 8px; padding: 6px 8px; display: flex; align-items: center;
+      width: 100%; text-align: left; background: #0b0f17; border: 1px solid #1e293b;
+      border-radius: 7px; padding: 5px 8px; display: flex; align-items: center;
       justify-content: space-between; gap: 8px; cursor: pointer; color: #e2e8f0;
     }
-    .lib-item:hover { border-color: #38bdf8; background: #0c172a; }
-    .arrows-wrap { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
-    .chip {
-      padding: 2px 7px; border-radius: 6px; font-size: 11px; font-weight: 700;
-      background: #102a43; color: #7dd3fc; border: 1px solid #1e4976; white-space: nowrap;
-    }
-    .chip.gold { background: #2e2616; color: #fde047; border-color: #ca8a04; }
+    .lib-item:hover { border-color: #38bdf8; background: #111927; }
+    .step-name { font-size: 11px; color: #94a3b8; font-weight: 600; white-space: nowrap; }
 
-    .numpad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; width: 126px; flex-shrink: 0; }
+    .numpad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; width: 120px; flex-shrink: 0; }
     .numpad button {
-      height: 30px; border-radius: 6px; background: #070b14; border: 1px solid #334155;
-      color: #e2e8f0; font-size: 11px; font-weight: 700; cursor: pointer;
+      height: 28px; border-radius: 5px; background: #0b0f17; border: 1px solid #2a364c;
+      color: #cbd5e1; font-size: 11px; font-weight: 600; cursor: pointer;
     }
-    .numpad button:hover { border-color: #38bdf8; background: #102a43; }
+    .numpad button:hover { border-color: #38bdf8; color: #fff; }
 
     .beat-row {
-      background: #070b14; border: 1.5px solid #1e293b; border-radius: 10px;
-      padding: 7px 10px; display: flex; align-items: center; justify-content: space-between;
-      gap: 8px; cursor: pointer; transition: all 0.14s ease;
+      background: #0b0f17; border: 1px solid #1e293b; border-radius: 8px;
+      padding: 6px 10px; display: flex; align-items: center; justify-content: space-between;
+      gap: 8px; cursor: pointer; min-height: 44px;
     }
-    .beat-row:hover { border-color: #38bdf8; }
-    .beat-row.selected { border-color: #facc15; background: rgba(250,204,21,0.09); }
-    .beat-row.sim-cur { border: 2px solid #facc15; background: rgba(250,204,21,0.16); box-shadow: 0 0 18px rgba(250,204,21,0.2); }
-    .beat-row.sim-next { border: 1.5px solid #38bdf8; background: rgba(56,189,248,0.12); }
-    .beat-row.sim-dim { opacity: 0.55; }
-    .lbl-input {
-      width: 68px; text-align: center; padding: 3px 6px; border-radius: 999px;
-      font-size: 11px; font-weight: 700; outline: none;
-      background: #102a43; color: #7dd3fc; border: 1px solid #1e4976;
-    }
-    .beat-row.selected .lbl-input { background: #facc15; color: #0f172a; border-color: #fde047; }
-    .icon-btn {
-      width: 24px; height: 24px; border-radius: 6px; background: #182234;
-      border: 1px solid #334155; color: #cbd5e1; font-size: 11px; cursor: pointer;
-    }
-    .icon-btn:hover { border-color: #38bdf8; }
-    .icon-btn.del:hover { border-color: #f43f5e; color: #fda4af; }
-    .ptr { width: 20px; text-align: center; font-weight: 900; font-size: 15px; flex-shrink: 0; }
-    .ptr-cur { color: #facc15; }
-    .ptr-next { color: #38bdf8; animation: nudge 0.75s ease-in-out infinite; }
-    @keyframes nudge { 0%,100% { transform: translateX(0); } 50% { transform: translateX(4px); } }
+    .beat-row:hover { border-color: #334155; }
+    .beat-row.selected { border: 1.5px solid #eab308; background: #17181f; }
+    .beat-row.sim-cur { border: 1.5px solid #eab308; background: #17181f; }
+    .beat-row.sim-next { border: 1px solid #38bdf8; background: #111927; }
+    .beat-row.sim-dim { opacity: 0.45; }
 
-    .status-bar { font-size: 12px; font-weight: 600; color: #94a3b8; }
-    .status-bar.ok { color: #4ade80; }
-    .status-bar.warn { color: #facc15; }
-    .lv-group { display: inline-flex; background: #070b14; border: 1px solid #334155; border-radius: 7px; padding: 2px; gap: 2px; }
-    .lv-btn {
-      height: 24px; padding: 0 8px; border-radius: 5px; border: none; background: transparent;
-      color: #94a3b8; font-size: 11px; font-weight: 700; cursor: pointer;
+    .lbl-input {
+      width: 66px; text-align: center; padding: 3px 6px; border-radius: 5px;
+      font-size: 11px; font-weight: 600; outline: none;
+      background: #182030; color: #cbd5e1; border: 1px solid #2a364c;
     }
-    .lv-btn.active { background: #0284c7; color: #fff; }
+    .beat-row.selected .lbl-input { border-color: #eab308; color: #fde047; background: #1f1c12; }
+
+    .icon-btn {
+      width: 24px; height: 24px; border-radius: 5px; background: #182030;
+      border: 1px solid #2a364c; color: #94a3b8; font-size: 11px; cursor: pointer;
+    }
+    .icon-btn:hover { color: #f8fafc; border-color: #475569; }
+    .icon-btn.del:hover { color: #f87171; border-color: #7f1d1d; }
+
+    .ptr { width: 16px; text-align: center; font-weight: 700; font-size: 13px; flex-shrink: 0; color: #334155; }
+    .ptr.cur { color: #eab308; }
+    .ptr.next { color: #38bdf8; }
+
+    .lv-group { display: inline-flex; background: #0b0f17; border: 1px solid #2a364c; border-radius: 6px; padding: 2px; gap: 2px; }
+    .lv-btn {
+      height: 22px; padding: 0 8px; border-radius: 4px; border: none; background: transparent;
+      color: #94a3b8; font-size: 11px; font-weight: 600; cursor: pointer;
+    }
+    .lv-btn.active { background: #1e293b; color: #f8fafc; }
+
+    .status { font-size: 12px; color: #64748b; }
+    .status.ok { color: #4ade80; }
+    .status.warn { color: #eab308; }
+
     .modal-bg {
-      position: fixed; inset: 0; background: rgba(2,6,23,0.75);
+      position: fixed; inset: 0; background: rgba(0,0,0,0.7);
       display: none; align-items: center; justify-content: center; padding: 16px; z-index: 50;
     }
     .modal-bg.open { display: flex; }
-    .modal { width: 100%; max-width: 440px; background: #0d1321; border: 1px solid #334155; border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+    .modal {
+      width: 100%; max-width: 400px; background: #111622; border: 1px solid #2a364c;
+      border-radius: 10px; padding: 16px; display: flex; flex-direction: column; gap: 10px;
+    }
   </style>
 </head>
 <body>
@@ -135,86 +134,85 @@
       <div class="row between">
         <div class="row">
           <span class="tag">D8 STUDIO</span>
-          <span class="title">Soạn Profile & Danh sách Nhịp Freestyle</span>
-          <a id="liveLink" href="index.html" class="btn">← Về trang Live</a>
+          <span class="title">Quản lý Profile &amp; Danh sách Nhịp</span>
+          <a id="liveLink" href="index.html" class="btn">Về Live</a>
         </div>
         <div class="row">
-          <input id="roomCodeInput" class="input" style="width:94px;font-family:monospace;letter-spacing:1px" placeholder="Mã phòng" maxlength="12" />
-          <button class="btn sky" onclick="loadFromFirebase(true)">☁ Tải từ Tool</button>
-          <button class="btn primary" onclick="saveToFirebase()">🚀 Lưu về Tool</button>
-          <button class="btn" onclick="openLocalFile()" title="Đọc trực tiếp file freestyle/profiles.json trên máy">📂 Mở file</button>
-          <button class="btn amber" onclick="saveLocalFile()" title="Ghi đè file đang mở hoặc tải profiles.json về máy">💾 Lưu file</button>
+          <input id="roomCodeInput" class="input" style="width:90px;font-family:monospace" placeholder="Mã phòng" maxlength="12" />
+          <button class="btn" onclick="loadFromFirebase(true)">Tải từ Tool</button>
+          <button class="btn primary" onclick="saveToFirebase()">Lưu về Tool</button>
+          <button class="btn" onclick="openLocalFile()">Mở file</button>
+          <button class="btn" onclick="saveLocalFile()">Lưu file</button>
           <input id="fallbackFileInput" type="file" accept=".json" style="display:none" onchange="handleFallbackFile(event)" />
         </div>
       </div>
 
       <div class="row between sep">
         <div class="row" style="flex:1">
-          <span class="muted" style="font-weight:700">PROFILE:</span>
+          <span class="label-sm">Profile</span>
           <div id="profileTabs" class="row"></div>
-          <button class="btn sky" style="border-style:dashed" onclick="openNewProfileModal()">+ Thêm Profile</button>
+          <button class="btn dashed" onclick="openNewProfileModal()">+ Thêm Profile</button>
         </div>
         <div class="row">
-          <button class="btn" onclick="duplicateProfile()">📋 Nhân bản</button>
-          <button class="btn" onclick="renameProfile()">✎ Đổi tên</button>
-          <button class="btn danger" onclick="deleteProfile()">🗑 Xóa</button>
+          <button class="btn" onclick="duplicateProfile()">Nhân bản</button>
+          <button class="btn" onclick="renameProfile()">Đổi tên</button>
+          <button class="btn danger" onclick="deleteProfile()">Xóa</button>
         </div>
       </div>
-      <div id="statusBar" class="status-bar" style="margin-top:8px">Sẵn sàng — chọn Profile & List để chỉnh sửa.</div>
+      <div id="statusBar" class="status" style="margin-top:8px">Sẵn sàng.</div>
     </div>
 
-    <!-- MAIN 2-COL -->
+    <!-- MAIN -->
     <div class="grid-main">
       <!-- LEFT: LIBRARY + NUMPAD -->
       <div class="card" style="display:flex;flex-direction:column;gap:10px">
         <div class="row between">
-          <span class="muted" style="font-weight:700;text-transform:uppercase">Kho Skill 8K (<span id="libLvTag">LV6</span> · <span id="libCount">0</span>)</span>
-          <span style="font-size:11px;color:#38bdf8">Click để điền vào nhịp đang chọn →</span>
+          <span class="label-sm">Kho Skill 8K (<span id="libLvTag">LV6</span> · <span id="libCount">0</span>)</span>
+          <span class="muted">Click để điền</span>
         </div>
-        <input id="searchInput" class="input" oninput="renderLibrary()" placeholder="Tìm tên bước (Poppin, G-Break, M-Coax...) hoặc chuỗi số..." />
+        <input id="searchInput" class="input" oninput="renderLibrary()" placeholder="Tìm tên bước hoặc số phím..." />
         <div id="libraryList" class="lib-list"></div>
 
-        <!-- NUMPAD -->
         <div class="sep" style="display:flex;flex-direction:column;gap:8px">
           <div class="row between">
-            <span style="font-size:12px;font-weight:700">⌨ Tự nhập phím mới (Bấm Numpad 1–9)</span>
+            <span class="label-sm">Nhập phím (Numpad 1–9)</span>
             <span id="customCount" class="muted" style="font-family:monospace">0/6</span>
           </div>
-          <div class="row" style="background:#070b14;border:1px solid #334155;border-radius:8px;padding:6px 8px;min-height:40px">
+          <div class="row" style="background:#0b0f17;border:1px solid #2a364c;border-radius:7px;padding:5px 8px;min-height:42px">
             <div id="customArrows" class="arrows-wrap" style="flex:1"></div>
-            <button class="icon-btn" onclick="customBackspace()" title="Xóa 1 phím">⌫</button>
+            <button class="icon-btn" onclick="customBackspace()" title="Xóa 1 phím">←</button>
             <button class="icon-btn del" onclick="customClear()" title="Xóa hết">✕</button>
           </div>
           <div class="row" style="align-items:stretch">
             <div class="numpad">
-              <button onclick="pushKey('7')">↖ 7</button>
-              <button onclick="pushKey('8')">↑ 8</button>
-              <button onclick="pushKey('9')">↗ 9</button>
-              <button onclick="pushKey('4')">← 4</button>
-              <button disabled style="opacity:0.4;cursor:default">8K</button>
-              <button onclick="pushKey('6')">→ 6</button>
-              <button onclick="pushKey('1')">↙ 1</button>
-              <button onclick="pushKey('2')">↓ 2</button>
-              <button onclick="pushKey('3')">↘ 3</button>
+              <button onclick="pushKey('7')">7</button>
+              <button onclick="pushKey('8')">8</button>
+              <button onclick="pushKey('9')">9</button>
+              <button onclick="pushKey('4')">4</button>
+              <button disabled style="opacity:0.3;cursor:default">·</button>
+              <button onclick="pushKey('6')">6</button>
+              <button onclick="pushKey('1')">1</button>
+              <button onclick="pushKey('2')">2</button>
+              <button onclick="pushKey('3')">3</button>
             </div>
-            <div style="flex:1;display:flex;flex-direction:column;gap:7px;justify-content:center">
-              <input id="customName" class="input" placeholder="Tên bước (VD: Poppin-H)..." />
-              <button class="btn sky" style="justify-content:center;height:32px" onclick="addCustomMove()">+ Điền vào nhịp đang chọn</button>
+            <div style="flex:1;display:flex;flex-direction:column;gap:6px;justify-content:center">
+              <input id="customName" class="input" placeholder="Tên bước (tùy chọn)..." />
+              <button class="btn primary" style="justify-content:center" onclick="addCustomMove()">+ Điền vào nhịp đang chọn</button>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- RIGHT: LISTS + BEATS + SIMULATOR -->
+      <!-- RIGHT: LISTS + BEATS + PREVIEW -->
       <div style="display:flex;flex-direction:column;gap:12px">
         <div class="card" style="display:flex;flex-direction:column;gap:10px">
           <div class="row between">
-            <span class="muted" style="font-weight:700;text-transform:uppercase">Các List trong Profile</span>
+            <span class="label-sm">Danh sách List</span>
             <div class="row">
-              <button class="btn purple" onclick="addList(6, 6)">+ List 6 nhịp</button>
-              <button class="btn purple" onclick="addList(6, 2)">+ List 2 nhịp</button>
+              <button class="btn" onclick="addList(6, 6)">+ List 6 nhịp</button>
+              <button class="btn" onclick="addList(6, 2)">+ List 2 nhịp</button>
               <button class="btn" onclick="addList(6, 1)">+ List trống</button>
-              <button class="btn danger" onclick="deleteActiveList()">🗑 Xóa List</button>
+              <button class="btn danger" onclick="deleteActiveList()">Xóa List</button>
             </div>
           </div>
           <div id="listTabs" class="row"></div>
@@ -222,13 +220,12 @@
           <div id="beatsEditor" style="display:flex;flex-direction:column;gap:6px"></div>
         </div>
 
-        <!-- LIVE SIMULATOR -->
         <div class="card" style="display:flex;flex-direction:column;gap:8px">
           <div class="row between">
-            <span style="font-size:12px;font-weight:700">🟢 Mô phỏng hiển thị trên Web Share (theo List đang chọn)</span>
+            <span class="label-sm">Xem trước hiển thị Live</span>
             <div class="row">
-              <button id="simPlayBtn" class="btn amber" onclick="toggleSim()">▶ Chạy thử nhịp</button>
-              <button class="btn" onclick="stepSim()">Nhịp kế tiếp ⏭</button>
+              <button id="simPlayBtn" class="btn" onclick="toggleSim()">Chạy thử</button>
+              <button class="btn" onclick="stepSim()">Nhịp kế →</button>
             </div>
           </div>
           <div id="livePreview" style="display:flex;flex-direction:column;gap:5px"></div>
@@ -237,43 +234,41 @@
     </div>
   </div>
 
-  <!-- MODAL: NEW PROFILE -->
+  <!-- MODAL -->
   <div id="newProfileModal" class="modal-bg" onclick="if(event.target===this) closeNewProfileModal()">
     <div class="modal">
       <div class="row between">
         <span class="title">Tạo Profile mới</span>
         <button class="icon-btn" onclick="closeNewProfileModal()">✕</button>
       </div>
-      <input id="newProfName" class="input" placeholder="Tên Profile (VD: Skill Nối 6P - Nhạc Suy)..." />
+      <input id="newProfName" class="input" placeholder="Tên Profile..." />
       <div style="display:flex;flex-direction:column;gap:6px">
-        <span class="muted" style="font-weight:700">Chọn mẫu khởi tạo nhanh:</span>
-        <button class="btn sky" style="justify-content:flex-start;height:34px" onclick="confirmNewProfile('chain6')">🔗 Skill Nối 6P (Tạo sẵn 4 List LV6–LV9, mỗi List 6 nhịp N1→N6)</button>
-        <button class="btn purple" style="justify-content:flex-start;height:34px" onclick="confirmNewProfile('team2')">👯 D8 Team / Partner (Tạo sẵn 4 List LV6–LV9, mỗi List 2 nhịp Bạn/Partner)</button>
-        <button class="btn" style="justify-content:flex-start;height:34px" onclick="confirmNewProfile('empty')">🎯 Tự do / Trống (1 List LV6 trống để tự thêm nhịp)</button>
+        <span class="label-sm">Mẫu khởi tạo</span>
+        <button class="btn" style="justify-content:flex-start;height:32px" onclick="confirmNewProfile('chain6')">Skill Nối 6P (4 List LV6–LV9, mỗi List 6 nhịp N1→N6)</button>
+        <button class="btn" style="justify-content:flex-start;height:32px" onclick="confirmNewProfile('team2')">D8 Team / Partner (4 List LV6–LV9, mỗi List 2 nhịp)</button>
+        <button class="btn" style="justify-content:flex-start;height:32px" onclick="confirmNewProfile('empty')">Trống (1 List LV6)</button>
       </div>
     </div>
   </div>
 
+  <script src="arrows.js"></script>
   <script>
     const DEFAULT_FIREBASE_URL = "https://d8-4fun-default-rtdb.asia-southeast1.firebasedatabase.app";
-    const DIRS = { '1':225, '2':180, '3':135, '4':270, '6':90, '7':315, '8':0, '9':45 };
+    const VALID_KEYS = new Set(["1","2","3","4","6","7","8","9"]);
 
     let CATALOG = {
       6: [
         { keys:"448264", name:"Poppin-A" }, { keys:"789621", name:"Poppin-B" },
         { keys:"139746", name:"G-Break" }, { keys:"284691", name:"B-Boy" },
-        { keys:"648279", name:"M-Coax" }, { keys:"971364", name:"P-Sexy" },
-        { keys:"824613", name:"Grace J" }, { keys:"317982", name:"Bounce" }
+        { keys:"648279", name:"M-Coax" }, { keys:"971364", name:"P-Sexy" }
       ],
       7: [
-        { keys:"4411249", name:"Poppin-H" }, { keys:"7894561", name:"Poppin-C" },
-        { keys:"1396324", name:"G-Break" }, { keys:"2846179", name:"B-Boy" },
-        { keys:"6482793", name:"M-Coax" }, { keys:"9713648", name:"P-Sexy" }
+        { keys:"4411249", name:"Poppin-H" }, { keys:"1396324", name:"G-Break" },
+        { keys:"2846179", name:"B-Boy" }, { keys:"6482793", name:"M-Coax" }
       ],
       8: [
         { keys:"44112496", name:"Poppin-H" }, { keys:"78963214", name:"G-Break" },
-        { keys:"13974628", name:"B-Boy" }, { keys:"64827913", name:"M-Coax" },
-        { keys:"97136482", name:"P-Sexy" }
+        { keys:"13974628", name:"B-Boy" }, { keys:"64827913", name:"M-Coax" }
       ],
       9: [
         { keys:"139632441", name:"G-Break" }, { keys:"441124968", name:"Poppin-H" },
@@ -288,34 +283,30 @@
         {
           id: "skill-noi-6p",
           name: "Skill Nối 6P",
-          lists: [
-            {
-              name: "LV6 • Nối 6 nhịp",
-              lv: 6,
-              beats: [
-                { label:"N1", keys:"448264", name:"Poppin-A" },
-                { label:"N2", keys:"789621", name:"Poppin-B" },
-                { label:"N3", keys:"139746", name:"G-Break" },
-                { label:"N4", keys:"284691", name:"B-Boy" },
-                { label:"N5", keys:"648279", name:"M-Coax" },
-                { label:"N6", keys:"317982", name:"Bounce" }
-              ]
-            }
-          ]
+          lists: [{
+            name: "LV6 · Nối 6 nhịp",
+            lv: 6,
+            beats: [
+              { label:"N1", keys:"448264", name:"Poppin-A" },
+              { label:"N2", keys:"789621", name:"Poppin-B" },
+              { label:"N3", keys:"139746", name:"G-Break" },
+              { label:"N4", keys:"284691", name:"B-Boy" },
+              { label:"N5", keys:"648279", name:"M-Coax" },
+              { label:"N6", keys:"971364", name:"P-Sexy" }
+            ]
+          }]
         },
         {
           id: "d8-team-partner",
           name: "D8 Team Partner",
-          lists: [
-            {
-              name: "LV6 • Cặp đôi 1",
-              lv: 6,
-              beats: [
-                { label:"Bạn", keys:"448264", name:"Poppin-A" },
-                { label:"Partner", keys:"789621", name:"Poppin-B" }
-              ]
-            }
-          ]
+          lists: [{
+            name: "LV6 · Cặp đôi 1",
+            lv: 6,
+            beats: [
+              { label:"Bạn", keys:"448264", name:"Poppin-A" },
+              { label:"Partner", keys:"789621", name:"Poppin-B" }
+            ]
+          }]
         }
       ]
     };
@@ -332,7 +323,7 @@
     function setStatus(msg, cls = "") {
       const el = document.getElementById("statusBar");
       el.textContent = msg;
-      el.className = "status-bar " + cls;
+      el.className = "status " + cls;
     }
 
     function slugify(s, idx = 0) {
@@ -372,14 +363,11 @@
     function curList() { return curProfile().lists[activeListIdx]; }
     function effectiveLv() { const lv = curList().lv; return (lv >= 6 && lv <= 9) ? lv : 6; }
 
-    function arrowSvg(d, fs = false, sm = false) {
-      const deg = DIRS[d];
-      if (deg === undefined) return "";
-      const sz = sm ? 12 : 15;
-      return `<span class="arrow-badge ${fs ? "fs" : ""} ${sm ? "sm" : ""}" title="${d}"><svg width="${sz}" height="${sz}" viewBox="0 0 24 24" style="transform:rotate(${deg}deg)"><path d="M12 4l7 8h-4.5v8h-5v-8H5l7-8z" fill="#fff"/></svg></span>`;
-    }
-    function renderArrows(keys, fs = false, sm = false) {
-      return (keys || "").split("").map(c => arrowSvg(c, fs, sm)).join("");
+    function renderArrows(keys, sm = false) {
+      return (keys || "").split("").map(d => {
+        const src = (typeof ARROW_SPRITES !== "undefined") && ARROW_SPRITES[d];
+        return src ? `<img class="arrow-img ${sm ? "sm" : ""}" src="${src}" alt="${d}" />` : "";
+      }).join("");
     }
 
     // --- Profile CRUD ---
@@ -396,20 +384,16 @@
       let lists = [];
       if (tpl === "chain6") {
         lists = [6,7,8,9].map(lv => ({
-          name: `LV${lv} • Nối 6 nhịp`,
-          lv,
-          step_filters: [],
+          name: `LV${lv} · Nối 6 nhịp`, lv, step_filters: [],
           beats: [1,2,3,4,5,6].map(n => ({ label: `N${n}`, keys: "", name: "" }))
         }));
       } else if (tpl === "team2") {
         lists = [6,7,8,9].map(lv => ({
-          name: `LV${lv} • Cặp đôi 1`,
-          lv,
-          step_filters: [],
+          name: `LV${lv} · Cặp đôi 1`, lv, step_filters: [],
           beats: [{ label: "Bạn", keys: "", name: "" }, { label: "Partner", keys: "", name: "" }]
         }));
       } else {
-        lists = [{ name: "LV6 • List 1", lv: 6, step_filters: [], beats: [{ label: "N1", keys: "", name: "" }] }];
+        lists = [{ name: "LV6 · List 1", lv: 6, step_filters: [], beats: [{ label: "N1", keys: "", name: "" }] }];
       }
       data.profiles.push({ id: slugify(name, data.profiles.length) + "-" + (Date.now() % 1000), name, lists });
       activeProfileIdx = data.profiles.length - 1;
@@ -418,12 +402,12 @@
       closeNewProfileModal();
       saveDraftLocal();
       renderAll();
-      setStatus(`✓ Đã tạo Profile "${name}".`, "ok");
+      setStatus(`Đã tạo Profile "${name}".`, "ok");
     }
     function duplicateProfile() {
       const src = curProfile();
       const copy = structuredClone(src);
-      copy.name = src.name + " (Bản sao)";
+      copy.name = src.name + " (2)";
       copy.id = slugify(copy.name, data.profiles.length) + "-" + (Date.now() % 1000);
       data.profiles.push(copy);
       activeProfileIdx = data.profiles.length - 1;
@@ -431,7 +415,7 @@
       selectedBeatIdx = 0;
       saveDraftLocal();
       renderAll();
-      setStatus(`✓ Đã nhân bản thành "${copy.name}".`, "ok");
+      setStatus(`Đã nhân bản thành "${copy.name}".`, "ok");
     }
     function renameProfile() {
       const p = curProfile();
@@ -456,7 +440,7 @@
     function selectList(i) { activeListIdx = i; selectedBeatIdx = 0; simIdx = 0; customKeys = ""; renderAll(); }
     function addList(lv, beatCount) {
       const p = curProfile();
-      const defName = beatCount === 6 ? `LV${lv} • Nối 6 nhịp` : beatCount === 2 ? `LV${lv} • Cặp đôi ${p.lists.length + 1}` : `LV${lv} • List ${p.lists.length + 1}`;
+      const defName = beatCount === 6 ? `LV${lv} · Nối 6 nhịp` : beatCount === 2 ? `LV${lv} · Cặp đôi ${p.lists.length + 1}` : `LV${lv} · List ${p.lists.length + 1}`;
       const name = prompt("Tên List mới:", defName);
       if (!name || !name.trim()) return;
       const beats = [];
@@ -549,56 +533,52 @@
       renderCustom();
     }
 
-    // --- 2-Way Sync: Firebase Studio ---
+    // --- Firebase 2-way Sync ---
     function getFirebaseBase() {
       const p = new URLSearchParams(location.search);
       return (p.get("fb") || DEFAULT_FIREBASE_URL).replace(/\/+$/, "");
     }
-    function getRoomCode() {
-      return document.getElementById("roomCodeInput").value.trim();
-    }
+    function getRoomCode() { return document.getElementById("roomCodeInput").value.trim(); }
     async function loadFromFirebase(showMsg = false) {
       const room = getRoomCode();
-      if (!room) { if (showMsg) setStatus("⚠ Nhập mã phòng 6 số từ Tool để tải Profile.", "warn"); return; }
-      const url = `${getFirebaseBase()}/studios/${encodeURIComponent(room)}.json`;
-      setStatus(`Đang tải Profile từ Tool (Phòng ${room})...`);
+      if (!room) { if (showMsg) setStatus("Nhập mã phòng 6 số từ Tool để tải Profile.", "warn"); return; }
+      setStatus(`Đang tải từ phòng ${room}...`);
       try {
-        const res = await fetch(url);
+        const res = await fetch(`${getFirebaseBase()}/studios/${encodeURIComponent(room)}.json`);
         const json = await res.json();
         if (json && Array.isArray(json.profiles) && json.profiles.length > 0) {
           data = normalizeData(json);
           activeProfileIdx = 0; activeListIdx = 0; selectedBeatIdx = 0;
           saveDraftLocal();
           renderAll();
-          setStatus(`✓ Đã tải ${data.profiles.length} Profile từ máy bạn (Phòng ${room}).`, "ok");
+          setStatus(`Đã tải ${data.profiles.length} Profile từ máy (Phòng ${room}).`, "ok");
         } else if (showMsg) {
-          setStatus(`Chưa có dữ liệu Studio ở phòng ${room}. Bấm nút "✎ STUDIO" trên Tool trước!`, "warn");
+          setStatus(`Chưa có dữ liệu ở phòng ${room}. Bấm nút STUDIO trên Tool trước.`, "warn");
         }
       } catch (e) {
-        setStatus(`Lỗi tải Firebase: ${e.message}`, "warn");
+        setStatus(`Lỗi kết nối: ${e.message}`, "warn");
       }
     }
     async function saveToFirebase() {
       const room = getRoomCode();
-      if (!room) { alert("Hãy nhập mã phòng 6 số (hiển thị khi bấm ✎ STUDIO trên Tool)!"); return; }
+      if (!room) { alert("Hãy nhập mã phòng 6 số từ Tool."); return; }
       data.updated_at = Date.now();
       saveDraftLocal();
-      const url = `${getFirebaseBase()}/studios/${encodeURIComponent(room)}.json`;
-      setStatus(`Đang gửi ${data.profiles.length} Profile về Tool (Phòng ${room})...`);
+      setStatus(`Đang gửi về phòng ${room}...`);
       try {
-        const res = await fetch(url, {
+        const res = await fetch(`${getFirebaseBase()}/studios/${encodeURIComponent(room)}.json`, {
           method: "PUT",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(data)
         });
         if (!res.ok) throw new Error("HTTP " + res.status);
-        setStatus(`✓ Đã lưu về Tool (Phòng ${room})! Tool tự ghi freestyle/profiles.json trong 1–3 giây.`, "ok");
+        setStatus(`Đã lưu về Tool (Phòng ${room}). Tool tự cập nhật freestyle/profiles.json trong 1–3 giây.`, "ok");
       } catch (e) {
-        setStatus(`Lỗi gửi về Tool: ${e.message}`, "warn");
+        setStatus(`Lỗi gửi dữ liệu: ${e.message}`, "warn");
       }
     }
 
-    // --- 2-Way Sync: Direct Local Disk File (Offline) ---
+    // --- Direct Local File ---
     async function openLocalFile() {
       if (window.showOpenFilePicker) {
         try {
@@ -607,16 +587,13 @@
           });
           localFileHandle = handle;
           const file = await handle.getFile();
-          const txt = await file.text();
-          data = normalizeData(JSON.parse(txt));
+          data = normalizeData(JSON.parse(await file.text()));
           activeProfileIdx = 0; activeListIdx = 0; selectedBeatIdx = 0;
           saveDraftLocal();
           renderAll();
-          setStatus(`✓ Đã mở trực tiếp "${file.name}" (${data.profiles.length} Profile) — bấm 💾 Lưu file sẽ ghi đè thẳng xuống máy!`, "ok");
+          setStatus(`Đã mở "${file.name}" (${data.profiles.length} Profile).`, "ok");
           return;
-        } catch (e) {
-          if (e.name === "AbortError") return;
-        }
+        } catch (e) { if (e.name === "AbortError") return; }
       }
       document.getElementById("fallbackFileInput").click();
     }
@@ -630,10 +607,8 @@
           activeProfileIdx = 0; activeListIdx = 0; selectedBeatIdx = 0;
           saveDraftLocal();
           renderAll();
-          setStatus(`✓ Đã nạp "${file.name}" (${data.profiles.length} Profile).`, "ok");
-        } catch {
-          setStatus("⚠ File JSON không hợp lệ.", "warn");
-        }
+          setStatus(`Đã nạp "${file.name}" (${data.profiles.length} Profile).`, "ok");
+        } catch { setStatus("File JSON không hợp lệ.", "warn"); }
       };
       reader.readAsText(file);
       ev.target.value = "";
@@ -647,7 +622,7 @@
           const w = await localFileHandle.createWritable();
           await w.write(content);
           await w.close();
-          setStatus(`✓ Đã ghi đè thẳng xuống "${localFileHandle.name}"! Tool tự nạp lại ngay.`, "ok");
+          setStatus(`Đã ghi đè "${localFileHandle.name}". Tool tự nạp lại.`, "ok");
           return;
         } catch {}
       }
@@ -657,23 +632,23 @@
       a.download = "profiles.json";
       a.click();
       URL.revokeObjectURL(a.href);
-      setStatus("✓ Đã tải xuống profiles.json — chép đè vào thư mục freestyle/ cạnh file .exe!", "ok");
+      setStatus("Đã tải profiles.json — chép vào thư mục freestyle/ cạnh file .exe.", "ok");
     }
 
     // --- Renderers ---
     function renderProfileTabs() {
       document.getElementById("profileTabs").innerHTML = data.profiles.map((p, i) => `
-        <button class="btn ${i === activeProfileIdx ? "active-tab" : ""}" onclick="selectProfile(${i})">
-          ${p.name} <span style="opacity:0.7">(${p.lists.length})</span>
+        <button class="btn ${i === activeProfileIdx ? "active" : ""}" onclick="selectProfile(${i})">
+          ${p.name} <span style="opacity:0.55">(${p.lists.length})</span>
         </button>
       `).join("");
     }
     function renderListTabs() {
       document.getElementById("listTabs").innerHTML = curProfile().lists.map((l, i) => `
-        <button class="btn ${i === activeListIdx ? "active-list" : ""}" onclick="selectList(${i})">
-          <span class="chip" style="padding:0 5px;font-size:10px">${l.lv ? "LV" + l.lv : "ALL"}</span>
+        <button class="btn ${i === activeListIdx ? "active" : ""}" onclick="selectList(${i})">
+          <span style="color:#64748b">${l.lv ? "LV" + l.lv : "ALL"}</span>
           <span>${l.name}</span>
-          <span style="opacity:0.7">(${l.beats.length || (l.step_filters && l.step_filters.length ? "Lọc" : 0)})</span>
+          <span style="opacity:0.55">(${l.beats.length || (l.step_filters && l.step_filters.length ? "Lọc" : 0)})</span>
         </button>
       `).join("");
     }
@@ -681,7 +656,7 @@
       const l = curList();
       document.getElementById("activeListBar").innerHTML = `
         <div class="row">
-          <input class="input" style="width:185px;font-weight:700" value="${l.name.replace(/"/g, "&quot;")}" oninput="renameActiveList(this.value)" />
+          <input class="input" style="width:185px;font-weight:600" value="${l.name.replace(/"/g, "&quot;")}" oninput="renameActiveList(this.value)" />
           <div class="lv-group">
             ${[6,7,8,9].map(lv => `<button class="lv-btn ${l.lv === lv ? "active" : ""}" onclick="changeListLv(${lv})">LV${lv}</button>`).join("")}
           </div>
@@ -693,28 +668,20 @@
       const l = curList();
       const box = document.getElementById("beatsEditor");
       if (!l.beats.length && l.step_filters && l.step_filters.length) {
-        box.innerHTML = `
-          <div style="padding:10px;border:1px dashed #334155;border-radius:10px;font-size:12px;color:#cbd5e1">
-            <b>List lọc tự động theo tên bước:</b> ${l.step_filters.join(", ")}<br/>
-            <span class="muted">Bạn có thể bấm <b>+ Thêm nhịp</b> ở trên để chuyển sang xếp nhịp thủ công, hoặc tạo List mới.</span>
-          </div>
-        `;
+        box.innerHTML = `<div class="muted" style="padding:10px;border:1px dashed #2a364c;border-radius:7px">Lọc tự động theo bước: <b style="color:#e2e8f0">${l.step_filters.join(", ")}</b></div>`;
         return;
       }
       box.innerHTML = l.beats.map((b, i) => `
         <div class="beat-row ${i === selectedBeatIdx ? "selected" : ""}" onclick="selectBeat(${i})">
           <div class="row" style="flex:1;min-width:0">
-            <input class="lbl-input" value="${(b.label || `N${i+1}`).replace(/"/g, "&quot;")}" onclick="event.stopPropagation()" oninput="updateBeatLabel(${i}, this.value)" title="Đổi nhãn nhịp (N1, Bạn, Partner...)" />
-            ${b.keys
-              ? `<div class="arrows-wrap">${renderArrows(b.keys, true, false)}</div>`
-              : `<span class="muted" style="font-style:italic">Trống — click chọn skill bên trái...</span>`
-            }
+            <input class="lbl-input" value="${(b.label || `N${i+1}`).replace(/"/g, "&quot;")}" onclick="event.stopPropagation()" oninput="updateBeatLabel(${i}, this.value)" />
+            ${b.keys ? `<div class="arrows-wrap">${renderArrows(b.keys, false)}</div>` : `<span class="muted">Trống — chọn skill bên trái</span>`}
           </div>
           <div class="row" style="flex-shrink:0">
-            ${b.name ? `<span class="chip gold">${b.name}</span>` : ""}
-            <button class="icon-btn" onclick="event.stopPropagation(); moveBeat(${i}, -1)" title="Đẩy lên">↑</button>
-            <button class="icon-btn" onclick="event.stopPropagation(); moveBeat(${i}, 1)" title="Đẩy xuống">↓</button>
-            <button class="icon-btn del" onclick="event.stopPropagation(); removeBeat(${i})" title="Bớt nhịp">✕</button>
+            ${b.name ? `<span class="step-name">${b.name}</span>` : ""}
+            <button class="icon-btn" onclick="event.stopPropagation(); moveBeat(${i}, -1)" title="Lên">↑</button>
+            <button class="icon-btn" onclick="event.stopPropagation(); moveBeat(${i}, 1)" title="Xuống">↓</button>
+            <button class="icon-btn del" onclick="event.stopPropagation(); removeBeat(${i})" title="Xóa">✕</button>
           </div>
         </div>
       `).join("");
@@ -722,35 +689,30 @@
     function renderLibrary() {
       const lv = effectiveLv();
       const q = document.getElementById("searchInput").value.trim().toLowerCase();
-      const full = CATALOG[lv] || [];
-      const filtered = full.filter(m => !q || m.name.toLowerCase().includes(q) || m.keys.includes(q));
+      const filtered = (CATALOG[lv] || []).filter(m => !q || m.name.toLowerCase().includes(q) || m.keys.includes(q));
       document.getElementById("libLvTag").textContent = `LV${lv}`;
       document.getElementById("libCount").textContent = filtered.length;
-      const shown = filtered.slice(0, 80);
-      document.getElementById("libraryList").innerHTML = shown.map(m => `
+      document.getElementById("libraryList").innerHTML = filtered.slice(0, 80).map(m => `
         <button class="lib-item" onclick='assignMove(${JSON.stringify(m)})'>
-          <div class="arrows-wrap">${renderArrows(m.keys, false, true)}</div>
-          <div class="row" style="flex-shrink:0">
-            <span class="chip">${m.name}</span>
-            <span style="font-weight:800;color:#38bdf8">+</span>
-          </div>
+          <div class="arrows-wrap">${renderArrows(m.keys, true)}</div>
+          <span class="step-name">${m.name}</span>
         </button>
-      `).join("") || `<div class="muted" style="text-align:center;padding:16px">Không tìm thấy skill phù hợp</div>`;
+      `).join("") || `<div class="muted" style="text-align:center;padding:16px">Không tìm thấy skill</div>`;
     }
     function renderCustom() {
       const lv = effectiveLv();
       const c = document.getElementById("customCount");
-      c.textContent = `${customKeys.length}/${lv} phím`;
-      c.style.color = customKeys.length === lv ? "#4ade80" : "#94a3b8";
+      c.textContent = `${customKeys.length}/${lv}`;
+      c.style.color = customKeys.length === lv ? "#4ade80" : "#64748b";
       document.getElementById("customArrows").innerHTML = customKeys
-        ? renderArrows(customKeys, true, false)
-        : `<span class="muted">Bấm hướng bên dưới hoặc gõ số 1–9...</span>`;
+        ? renderArrows(customKeys, false)
+        : `<span class="muted">Bấm số 1–9...</span>`;
     }
     function renderLivePreview() {
       const l = curList();
       const el = document.getElementById("livePreview");
       if (!l.beats.length) {
-        el.innerHTML = `<div class="muted" style="padding:8px">List lọc tự động — tool sẽ tự xoay vòng skill mỗi lượt Freestyle.</div>`;
+        el.innerHTML = `<div class="muted" style="padding:6px">List lọc tự động.</div>`;
         return;
       }
       const total = l.beats.length;
@@ -759,30 +721,24 @@
       el.innerHTML = l.beats.map((b, i) => {
         const isCur = i === cur;
         const isNext = i === next && total > 1;
-        const cls = isCur ? "sim-cur" : isNext ? "sim-next" : "sim-dim";
         return `
-          <div class="beat-row ${cls}" style="cursor:default">
+          <div class="beat-row ${isCur ? "sim-cur" : isNext ? "sim-next" : "sim-dim"}" style="cursor:default">
             <div class="row" style="flex:1;min-width:0">
-              <div class="ptr ${isCur ? "ptr-cur" : isNext ? "ptr-next" : ""}">${isCur ? "▶" : isNext ? "➤" : "•"}</div>
-              <span class="chip ${isCur ? "gold" : ""}" style="min-width:66px;text-align:center">${b.label || `N${i+1}`}</span>
-              <div class="arrows-wrap">${b.keys ? renderArrows(b.keys, isCur, true) : `<span class="muted">—</span>`}</div>
+              <div class="ptr ${isCur ? "cur" : isNext ? "next" : ""}">${isNext ? "→" : isCur ? "▸" : ""}</div>
+              <span class="lbl-input" style="border-color:${isCur ? "#eab308" : isNext ? "#38bdf8" : "#2a364c"};color:${isCur ? "#fde047" : isNext ? "#7dd3fc" : "#94a3b8"}">${b.label || `N${i+1}`}</span>
+              <div class="arrows-wrap">${b.keys ? renderArrows(b.keys, true) : `<span class="muted">—</span>`}</div>
             </div>
-            <span class="chip ${isCur ? "gold" : ""}">${isCur ? `ĐANG NHẢY${b.name ? " · " + b.name : ""}` : isNext ? "CHUẨN BỊ" : ""}</span>
+            <span class="step-name" style="color:${isCur ? "#fde047" : isNext ? "#38bdf8" : "#64748b"}">${isCur ? (b.name || "Đang nhảy") : isNext ? "Chuẩn bị" : ""}</span>
           </div>
         `;
       }).join("");
     }
-    function stepSim() {
-      const total = curList().beats.length || 1;
-      simIdx = (simIdx + 1) % total;
-      renderLivePreview();
-    }
+    function stepSim() { simIdx = (simIdx + 1) % (curList().beats.length || 1); renderLivePreview(); }
     function toggleSim() {
       const btn = document.getElementById("simPlayBtn");
-      if (simTimer) { clearInterval(simTimer); simTimer = null; btn.textContent = "▶ Chạy thử nhịp"; }
-      else { simTimer = setInterval(stepSim, 1300); btn.textContent = "⏸ Dừng chạy thử"; }
+      if (simTimer) { clearInterval(simTimer); simTimer = null; btn.textContent = "Chạy thử"; }
+      else { simTimer = setInterval(stepSim, 1300); btn.textContent = "Dừng"; }
     }
-
     function renderAll() {
       renderProfileTabs();
       renderListTabs();
@@ -795,11 +751,10 @@
 
     window.addEventListener("keydown", (e) => {
       if (document.activeElement && document.activeElement.tagName === "INPUT") return;
-      if (DIRS[e.key] !== undefined) { e.preventDefault(); pushKey(e.key); }
+      if (VALID_KEYS.has(e.key)) { e.preventDefault(); pushKey(e.key); }
       else if (e.key === "Backspace") customBackspace();
     });
 
-    // Boot: load draft -> load full 2,863 8K move catalog if available -> auto-load Firebase room if ?room= present
     (async function init() {
       try {
         const saved = localStorage.getItem("d8_studio_profiles_v1");
@@ -807,20 +762,15 @@
       } catch {}
       renderAll();
 
-      // Load full 8K move catalog from ./moves_8k.json (served alongside studio.html on GitHub Pages)
       try {
         const res = await fetch("./moves_8k.json");
         if (res.ok) {
           const parsed = await res.json();
-          if (parsed && parsed["6"]) {
-            CATALOG = parsed;
-            renderLibrary();
-          }
+          if (parsed && parsed["6"]) { CATALOG = parsed; renderLibrary(); }
         }
       } catch {}
 
-      const params = new URLSearchParams(location.search);
-      const room = params.get("room");
+      const room = new URLSearchParams(location.search).get("room");
       if (room) {
         document.getElementById("roomCodeInput").value = room;
         document.getElementById("liveLink").href = `index.html?room=${encodeURIComponent(room)}`;
